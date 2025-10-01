@@ -18,4 +18,12 @@ void preorder(BinaryTreeNode* root) {
     preorder(root->left);
     preorder(root->right);
 }
+void postorder(BinaryTreeNode* root) {
+    if (root == nullptr){
+        return;
+    }
+    postorder(root->left);
+    postorder(root->right);
+    cout << root->data << " ";
+}
 
