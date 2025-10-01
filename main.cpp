@@ -10,3 +10,12 @@ void inorder(BinaryTreeNode* root) {
     inorder(root->right);
 }
 
+void preorder(BinaryTreeNode* root) {
+    if (root == nullptr){
+        return;
+    }
+    cout << root->data << " ";
+    preorder(root->left);
+    preorder(root->right);
+}
+
