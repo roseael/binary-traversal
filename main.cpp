@@ -27,3 +27,24 @@ void postorder(BinaryTreeNode* root) {
     cout << root->data << " ";
 }
 
+void levelorder(BinaryTreeNode* root) {
+    if (root == nullptr) {
+        return;
+    }
+    // Create a queue
+    queue<BinaryTreeNode*> q;
+    // Step 1: Enqueue root
+    q.push(root);
+    // While queue is not empty
+    while (!q.empty()) {
+     // Dequeue front node
+        BinaryTreeNode* current = q.front();
+        q.pop();
+     // Process current node
+        cout << current->data << " ";
+      // Enqueue left child if it exists
+        if (current->left) { q.push(current->left);}
+      // Enqueue right child if it exists
+        if (current->right) { q.push(current->right);}
+    }
+}
